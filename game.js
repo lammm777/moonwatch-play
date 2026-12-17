@@ -311,32 +311,40 @@ const shops=[
 ['방어','heart','#79e7dd',[2,13,14,15,16,17]],
 ['자원','sun','#ffe083',[18,19,20,21,22,23]]
 ];
+// Index 3 and the upgrade IDs are part of existing save data.
+const seaPower=[1.075,1.99,2.14,3.95,2.55,3.35,3.47,4.02,4.12,4.60,5.85];
+const bossPower=[1.21,2.13,2.23,1,2.82,4.04,4.25,5.14,5.44,5.66,8.01];
+const seaDamage=[1.05,1.12,1.2,1,1.28,1.36,1.42,1.5,1.56,1.62,1.7];
+const slope7=[1.46,2.39,2.60,0,3.06,4.61,4.65,5.72,6.10,6.35,8.08];
+const pearlStep=[0,1,2,0,3,4,5,6,7,8,10];
+// name, icon, base price, linear term, cap, explanation, quadratic term
 const upgrades=[
-['공격력','power',14,1.2,10,'한 단계마다 공격력이 1씩 오릅니다. 집광 렌즈는 다음 항해의 기본 공격력을 높입니다.'],
-['연사','rate',18,1.24,8,'연사 한 단계마다 초당 0.07회 빨라집니다. 모든 연구와 전투 강화를 마쳐도 초당 2.51회가 최대입니다.'],
-['보강','heart',16,1.28,10,'최대 내구도가 6 늘어나고 즉시 12 회복합니다.'],
-['치명 확률','crit',17,1.34,8,'주 광선과 다중 광선에 적용되는 확률입니다. 연구실 강화와 샛별 효과도 포함합니다.'],
-['치명 배율','star',19,1.35,8,'치명타 적중 시 피해 배율입니다. 치명 확률 5단계에서 기본 배율이 2배가 됩니다.'],
-['사거리','orb',15,1.36,6,'광선의 자동 공격 반경이 5씩 늘어납니다. 점선 밖의 적은 눌러서 조준할 수 있습니다.'],
-['거인 사냥','poison',20,1.34,7,'중간 보스와 최종 보스에 대한 피해를 높입니다. 포효 차단 피해는 고정입니다.'],
-['다중 광선','split',34,1.65,5,'주 광선을 쏠 때 다른 적에게 한 발씩 발사합니다. 표시된 수만큼 적을 더 맞히며, 피해 비율은 공격력을 기준으로 합니다.'],
-['전류','bolt',26,1.5,5,'주 광선 세 발마다 맞은 적 주변으로 번개가 이어집니다. 강화할수록 더 많은 적에게 전이됩니다.'],
-['폭발','fire',24,1.45,6,'주 광선이 맞은 지점 주위의 다른 적에게 폭발 피해를 줍니다. 표시 수치는 공격력 대비 피해 비율입니다.'],
-['냉각','ice',28,1.5,5,'광선에 맞은 적의 이동과 공격 속도를 1.8초간 늦춥니다. 서리 고리는 범위 안의 적에게 피해를 주며, 둔화가 겹치면 강한 쪽만 적용됩니다.'],
-['화상','fire',20,1.4,6,'주 광선은 3초, 추가 광선은 1.5초 동안 적을 불태웁니다. 표시 수치는 공격력 대비 초당 피해입니다.'],
-['공전 칼날','orb',34,1.6,5,'등대 주위를 도는 칼날 수가 늘어납니다. 적에게 닿으면 피해를 줍니다.'],
-['장갑','lock',18,1.38,7,'모든 피격 피해를 줄입니다. 보호막에 흡수되기 전에 적용됩니다.'],
-['보호막','moon',20,1.36,8,'즉시 보호막을 6 얻습니다. 파도가 시작될 때마다 최대치까지 재충전됩니다.'],
-['자동 수리','heal',22,1.42,6,'3초마다 표시된 수치만큼 내구도가 회복됩니다. 재생의 샘 효과를 포함한 회복량입니다.'],
-['반사','reload',19,1.39,6,'직접 공격하거나 독침을 발사한 적에게 공격력에 비례한 피해를 돌려줍니다.'],
-['흡수','pearl',22,1.45,6,'적을 다섯 마리 처치할 때마다 내구도를 회복합니다.'],
-['현상금','coin',24,1.5,6,'적의 기본 처치 보상에 표시된 비율만큼 별빛이 추가됩니다. 1개 미만의 보상은 다음 처치에 합산됩니다.'],
-['보급','ship',20,1.45,6,'파도를 막으면 고정 별빛을 받습니다. 다음 강화에 바로 사용할 수 있습니다.'],
-['이자','chart',18,1.42,6,'파도 종료 시 남은 별빛의 일정 비율을 받습니다. 파도당 한도는 단계당 6입니다.'],
-['보물 상자 강화','sun',14,1.4,6,'단계마다 보물 상자 한 개에서 받는 별빛이 6개 늘어납니다. 자동 수거는 연구실 → 게임 편의에서 해금합니다.'],
-['해일 충전','wave',20,1.4,6,'해일의 초당 자연 충전 속도를 높입니다. 연구 효과가 따로 더해집니다.'],
-['강화 비용 할인','lab',28,1.56,5,'다른 23개 강화의 다음 구매부터 별빛 비용이 내려갑니다.']
+['공격력','power',14,3,Infinity,'주 광선과 특수 공격의 기준 피해입니다. 집광 렌즈를 연구하면 전투 강화 한 단계의 효과도 커집니다.',.30],
+['연사','rate',18,4,Infinity,'초당 발사 횟수입니다. 10단계까지는 단계당 0.025회, 이후 20·30·50·100단계를 지나면서 증가폭이 작아집니다.',.35],
+['보강','heart',16,3,Infinity,'최대 내구도가 5 늘어나고 즉시 8 회복합니다.',.29],
+['치명 확률','crit',17,3,80,'주 광선과 추가 광선에 적용됩니다. 샛별과 연구를 포함해 기본 확률은 최대 85%입니다.',.32],
+['치명 배율','star',19,3.6,Infinity,'치명타가 적중할 때의 배율입니다. 치명 확률 5단계에서 기본 배율이 1.8배로 오릅니다.',.29],
+['사거리','orb',15,4,30,'자동 공격 반경이 2씩 늘어납니다. 사거리 밖의 적도 직접 누르면 조준할 수 있습니다.',.32],
+['거인 사냥','poison',20,4,100,'보스 피해가 단계당 4%p 증가합니다. 포효 차단 피해는 고정입니다.',.36],
+['다중 광선','split',34,16,15,'다른 적에게 쏘는 추가 광선 수입니다. 단계마다 피해도 증가합니다. 주 대상 하나만 남아도 5단계부터 추가 광선을 모아 쏩니다.',1.55],
+['전류','bolt',26,10,20,'주 광선 세 발마다 한 적에서 가장 가까운 다음 적으로 이동합니다. 같은 전류가 동일한 대상을 두 번 거치지 않습니다.',1.08],
+['폭발','fire',24,8,100,'착탄 지점 주변의 다른 적에게 주는 피해입니다. 8단계부터 주 광선이 땅에 남긴 불꽃이 다시 터집니다.',.72],
+['냉각','ice',28,8,40,'명중한 적의 이동과 공격을 1.8초간 늦춥니다. 단계마다 서리 고리 주기가 0.24초 줄어듭니다. 최소 주기는 3초입니다.',.81],
+['화상','fire',20,7,Infinity,'한 겹당 초당 피해입니다. 주 광선은 3초, 추가 광선은 1.5초간 태웁니다. 다시 맞히면 지속 시간이 갱신됩니다.',.56],
+['공전 칼날','orb',34,15,12,'등대 주변을 도는 칼날 수입니다. 매 단계 회전 속도와 접촉 피해가 올라갑니다.',1.45],
+['장갑','lock',18,5,80,'보호막에 닿기 전에 받는 피해를 줄입니다. 피해 감소율은 최대 60%입니다.',.42],
+['보호막','moon',20,4,Infinity,'즉시 보호막을 4 얻고 파도가 시작될 때마다 다시 충전합니다.',.40],
+['자동 수리','heal',22,5,Infinity,'3초마다 내구도를 회복합니다. 재생의 샘 효과가 포함됩니다.',.6],
+['반사','reload',19,4,100,'공격해 온 적에게 등대 공격력에 비례한 피해를 돌려줍니다.',.37],
+['흡수','pearl',22,6,100,'적을 다섯 마리 처치할 때마다 표시된 만큼 내구도를 회복합니다.',.7],
+['현상금','coin',24,6,100,'영구 처치 보너스까지 적용한 뒤 표시된 비율만큼 별빛을 더 얻습니다. 소수점은 다음 처치로 넘어갑니다.',.58],
+['보급','ship',20,5,100,'파도마다 지급하는 별빛입니다. 보급 항로 연구가 포함되며 금빛 조류는 별도입니다.',.60],
+['이자','chart',18,6,30,'파도 방어 후 보급을 더한 잔액에 이자가 붙습니다. 한도와 이율은 금고 연구로 늘어납니다.',.74],
+['보물 상자 강화','sun',14,5,80,'보물 상자 하나당 받는 별빛이 4개 늘어납니다. 자동 수거는 연구실의 게임 편의에서 해금합니다.',.52],
+['해일 충전','wave',20,6,50,'해일의 자연 충전 속도가 증가합니다. 달의 심장 효과도 추가됩니다.',.62],
+['강화 비용 할인','lab',28,7,50,'다른 전투 강화의 별빛 비용을 줄입니다. 영구 할인은 남은 가격에 적용됩니다.',.71]
 ];
+
 const combos=[
 ['유성우',7,2,9,2,'추가 광선도 폭발합니다.','split'],
 ['열충격',10,2,11,2,'냉각과 화상이 겹친 적이 피해를 15% 더 받습니다.','ice'],
@@ -344,51 +352,68 @@ const combos=[
 ['일점 돌파',3,3,6,2,'보스에 대한 주 광선의 치명타 확률이 20%p 오릅니다.','crit'],
 ['가시 성벽',14,2,16,2,'보호막을 맞히면 반사 피해가 2배가 됩니다.','heart'],
 ['금빛 조류',19,2,20,2,'이자 한도가 두 배가 되고 매 파도에 별빛 6을 더 받습니다.','coin'],
-['파도 칼날',12,2,22,2,'해일이 적의 탄을 지우고 5초 동안 칼날 피해를 2배로 높입니다.','wave'],
+['파도 칼날',12,2,22,2,'해일이 적의 탄을 지우고 5초 동안 칼날 피해를 2배로 높입니다. 칼날 12단계부터 3배입니다.','wave'],
 ['불굴',2,3,15,2,'내구도가 절반 미만이면 자동 수리량이 2배가 됩니다.','heal']
 ];
 const steps=[1,3,5];
 const rank=n=>n>=5?3:n>=3?2:n>=1?1:0;
 const traits={
-3:['crit','샛별',['확률 +2%p','확률 +4%p','확률 +6%p · 기본 배율 2배']],
-7:['split','분광 렌즈',['추가 광선 피해 30%','추가 광선 피해 40%','추가 광선 피해 50%']],
-8:['bolt','연쇄 번개',['전이 피해 40%','전이 피해 55%','전이 피해 70%']],
-9:['fire','불꽃 탄환',['폭발 반경 32','폭발 반경 40','폭발 반경 48']],
-10:['ice','서리 고리',['7초마다 1.5초간 25% 둔화','6초마다 2초간 35% 둔화','6초마다 1.5초간 빙결']],
-11:['poison','독안개',['불타는 적 받는 피해 +4%','불타는 적 받는 피해 +8%','불타는 적 받는 피해 +12%']],
-12:['orb','궤도 위성',['접촉 피해 55%','접촉 피해 70%','접촉 피해 85%']],
+3:['crit','샛별',['확률 +1%p','확률 +2%p','확률 +3%p · 기본 배율 1.8배']],
+7:['split','분광 렌즈',['추가 광선 1발','추가 광선 2발','남는 광선당 주 대상에 16% 추가 피해']],
+8:['bolt','연쇄 번개',['가장 가까운 적에게 전이','최대 2명에게 전이','전이에 맞은 일반 적 0.35초 기절']],
+9:['fire','불꽃 탄환',['폭발 반경 29','폭발 반경 36','반경 43 · 주 폭발로 일반 적 밀어내기']],
+10:['ice','서리 고리',['1.5초간 25% 둔화','2초간 35% 둔화','1.5초간 빙결']],
+11:['fire','잿불',['화상 부여 · 받는 피해 +2.5%','최대 2겹 · 받는 피해 +5%','처치 시 주변 2명에게 확산 · 받는 피해 +7.5%']],
+12:['orb','궤도 위성',['칼날 1개','칼날 2개','칼날 3개 · 일반 적을 2초마다 밀어냄']],
 15:['heal','재생의 샘',['수리량 +1','수리량 +2','수리량 +3']],
-18:['coin','별빛 채집',['처치 보상 +5%p','처치 보상 +10%p','처치 보상 +15%p']],
+18:['coin','별빛 채집',['처치 보상 +3%p','처치 보상 +6%p','처치 보상 +9%p']],
 22:['moon','만월',['해일 피해 1.1배','해일 피해 1.2배','해일 피해 1.3배']]
 };
+const talents={
+7:[[8,'추가 광선이 뒤의 적 1명을 관통'],[12,'남는 광선당 집중 피해 26%'],[15,'추가 광선 6발']],
+8:[[8,'마지막 적에서 주 대상으로 되돌아와 65% 피해'],[12,'전이 대상당 귀환 피해 +8%p'],[20,'한 번에 10명까지 연결']],
+9:[[8,'0.3초 뒤 폭발 피해의 55%로 재폭발'],[12,'재폭발 반경 35% 증가']],
+10:[[8,'얼어붙은 적에게 주 광선 명중 시 얼음 파편 폭발'],[12,'파편에 닿은 적도 1.8초간 둔화']],
+11:[[8,'최대 3겹 · 세 겹에서 불꽃이 터져 75% 피해'],[12,'불씨가 주변 4명으로 확산']],
+12:[[8,'칼날 4개 · 다시 타격하는 시간 0.38초'],[12,'칼날 6개 · 파도 칼날 조합 발동 중 접촉 피해 3배']]
+};
 const round2=x=>Math.round(x*100)/100;
+function rapid(n){
+ const b=(start,end)=>Math.max(0,Math.min(end,n)-start);
+ return b(0,10)*.025+b(10,20)*.020+b(20,30)*.015+b(30,50)*.010+b(50,100)*.005+.25*Math.log1p(Math.max(0,n-100)/50)
+}
+const splitFactor=n=>.23+.023*n, arcFactor=n=>.32+.028*n;
+const explosionRadius=n=>[0,29,36,43][rank(n)]+Math.min(15,Math.max(0,n-5));
 function valueAt(v,i,n){
 switch(i){
-case 0:return 10+n+2*v.tech[0];
-case 1:return (135+7*n+5*v.tech[1])/100;
-case 2:return 100+15*v.tech[2]+6*n;
-case 3:return 5+v.tech[5]*2+rank(n)*2+n*2;
-case 4:return round2((v.lv[3]>=5?2:1.7)+n*.12);
-case 5:return 145+n*5;
-case 6:return n*7;
-case 7:case 8:case 12:return n;
-case 18:return n*5+rank(n)*5;
-case 9:return n*7+rank(n)*10;
-case 10:return n*6;
-case 11:return n*7+rank(n)*4;
-case 13:return n*4;
-case 14:return n*6;
+case 0:return Math.round((10+.70*n+(.62+.015*n)*v.tech[0])*1000)/1000;
+case 1:return Math.round((1.35+rapid(n)+.022*v.tech[1])*1000)/1000;
+case 2:return 100+8*v.tech[2]+5*n;
+case 3:return Math.min(85,round2(5+v.tech[5]*.55+rank(n)+n*.75));
+case 4:return round2((v.lv[3]>=5?1.8:1.6)+n*.065);
+case 5:return 145+n*2;
+case 6:return n*4;
+case 7:return n?1+[3,6,9,12,15].filter(t=>n>=t).length:0;
+case 8:return Math.ceil(n/2);
+case 12:return n?1+[3,5,8,10,12].filter(t=>n>=t).length:0;
+case 18:return n*5+rank(n)*3;
+case 9:return n?round2(6+5*n):0;
+case 10:return n?round2(5+n*1.4):0;
+case 11:return n?round2(4+n*3.5):0;
+case 13:return round2(60*n/(n+23)*103/80);
+case 14:return n*4;
 case 15:return n+rank(n);
-case 16:return n*20;
-case 17:return n*2;
-case 19:return n*5;
-case 20:return n*2;
-case 21:return 9+n*6+(v.benefits?.navigator?5:0);
-case 22:return n*10;
-case 23:return n*3
+case 16:return n*11;
+case 17:return n;
+case 19:return n*4+2*(v.econ?.[1]||0);
+case 20:return round2(n*(1+.04*(v.econ?.[2]||0)));
+case 21:return 9+n*4+(v.benefits?.navigator?5:0);
+case 22:return n*5;
+case 23:return round2(n*.6)
 }
 }
 const units=['','/초','','%','배','','%','발','명','%','%','%','개','%','','','%','','%','','%','','%','%'];
+
 function quote(v,i,bulk=1){
 let start=v.lv[i],limit=upgrades[i][4],count=0,cost=0;
 for(let n=start;n<limit&&count<bulk;n++){
@@ -399,11 +424,11 @@ if(cost>v.gold)break
 }
 return {cost,count,can:count>0&&cost<=v.gold,now:valueAt(v,i,start),after:valueAt(v,i,start+count)}
 }
-const Workshop={steps,rank,traits,shops,upgrades,combos,round2,valueAt,units,quote};
+const Workshop={slope7,seaPower,bossPower,seaDamage,pearlStep,splitFactor,arcFactor,explosionRadius,talents,steps,rank,traits,shops,upgrades,combos,round2,valueAt,units,quote};
 if(typeof module!=='undefined')module.exports=Workshop;
 ;window.Workshop=Workshop})();;
 'use strict';
-const {steps,rank,traits,upgrades,combos,valueAt,quote}=typeof module!=='undefined'?require('./workshop'):window.Workshop;
+const {slope7,seaPower,bossPower,seaDamage,pearlStep,splitFactor,arcFactor,explosionRadius,talents,steps,rank,traits,upgrades,combos,valueAt,quote}=typeof module!=='undefined'?require('./workshop'):window.Workshop;
 const TAU=Math.PI*2, clamp=(x,l,h)=>Math.max(l,Math.min(x,h)),pick=(arr,r=Math.random())=>arr[Math.floor(r*arr.length)];
 const seas=[
 ['별가루 만','고요한 바다를 지키는 첫 번째 밤','달그림자 크라켄'],
@@ -419,13 +444,29 @@ const seas=[
 ['월식의 심연','봉인을 견디고 월식을 끝내세요','달을 삼킨 자']
 ];
 const labs=[
-['집광 렌즈','기본 공격력','2',8,18,'power'],
-['태엽 장치','초당 공격 횟수','0.05',10,12,'rate'],
-['석조 기초','기본 내구도','15',8,15,'heart'],
-['별빛 저금통','시작 별빛','5',9,10,'sun'],
-['달의 심장','해일 충전 속도','6%',10,10,'moon'],
-['광학 조준경','기본 치명 확률','2%p',11,10,'star']
+['집광 렌즈','기본 공격력','0.62',12,120,'power'],
+['태엽 장치','초당 공격 횟수','0.022',13,70,'rate'],
+['석조 기초','기본 내구도','8',10,100,'heart'],
+['별빛 저금통','시작 별빛','10',5,20,'sun'],
+['달의 심장','해일 충전 속도','2.5%',12,36,'moon'],
+['광학 조준경','기본 치명 확률','0.55%p',13,50,'star']
 ];
+// IDs 6–16 belong to timed convenience jobs. Keep them and the six-slot lab save intact.
+const market=[
+ ['별빛 채집','처치 별빛','6%',15,60,'coin'],
+ ['보급 항로','파도마다 별빛','2',12,50,'ship'],
+ ['금고 확장','이자 단계당 한도·이율','',13,25,'chart'],
+ ['강화 기술','전투 강화 비용','0.5%',16,40,'lab'],
+ ['군집 사냥','빅웨이브 처치 별빛','12%',14,40,'split'],
+ ['보스 현상금','보스 처치 별빛','14%',13,40,'poison'],
+ ['심해 채굴','보스 파도 진주','10%',16,30,'pearl']
+];
+function marketRanks(m){return market.map((d,k)=>clamp(Math.trunc(m.econ7?.[k])||0,0,d[4]))}
+function raiseStudy(m,i){
+ if(i<6)m.lab[i]++;
+ else if(i>=17){m.econ7=marketRanks(m);m.econ7[i-17]++}
+}
+
 const forms={
 flare:['태양 등대','네 번째 발사마다 주 광선이 2.2배, 추가 광선이 1.7배 피해를 줍니다.','한 번에 큰 피해를 주는 집중 공격','#ff9765','fire'],
 tide:['해류 등대','매 네 번째 피격을 무효화하고 해일을 4% 충전합니다.','장기전과 생존에 유리','#74f1d1','heart'],
@@ -441,10 +482,10 @@ const creatures=[
 ['독침 복어',27,14,4,6],['유령 해마',34,17,7,6],['크라켄',440,6,15,32]
 ];
 function fresh(){return {pearl:0,lab:labs.map(()=>0),wins:[0,0,0,0],sound:true,music:true,shake:true,speed:1,stage:0,save:null}}
-const labCost=(i,n)=>Math.round(labs[i][3]*(1+.42*n+.08*n*n));
+const labCost=(i,n)=>Math.round(labs[i][3]*(1+.4*n+.064*n*n));
 const conveniences=[
 ['게임 속도','최고 배속','rate',[12,21,34,50,72,98]],
-['연구비 할인','기본 연구 6종','coin',[15,24,35,50,70,90]],
+['연구비 할인','전투·자원 및 저금통','coin',[15,24,35,50,70,90]],
 ['진주 보너스','파도 방어 보상','pearl',[15,30,55,90]],
 ['방치 보상 상한','최대 누적 시간','moon',[10,17,26,39]],
 ['방치 효율','시간당 진주','star',[15,34,64]],
@@ -468,16 +509,17 @@ function paceLevel(m){const cap=utility(m,0);return clamp(Number.isInteger(m?.pa
 function playRate(v){return 1+paceLevel(v?.meta)/3}
 const speedText=n=>String(+n.toFixed(2));
 const speedName=n=>speedText(1+n/3)+'배';
-const rankOf=(m,i)=>i<6?m.lab[i]:utility(m,i-6);
-const maxOf=i=>i<6?labs[i][4]:conveniences[i-6][3].length;
+const rankOf=(m,i)=>i>=17?marketRanks(m)[i-17]:i<6?m.lab[i]:utility(m,i-6);
+const maxOf=i=>i>=17?market[i-17][4]:i<6?labs[i][4]:conveniences[i-6][3].length;
 function researchPrice(m,i,n=rankOf(m,i)){
 if(n>=maxOf(i))return Infinity;
 const factor=Math.min(10,5+n);
-if(i>=6)return factor*conveniences[i-6][3][n];
-const raw=labCost(i,n)*(i===3?factor:1);
+if(i>=6&&i<17)return factor*conveniences[i-6][3][n];
+const raw=i>=17?Math.round(market[i-17][3]*(1+.42*n+.074*n*n)):labCost(i,n)*(i===3?factor:1);
 return Math.max(1,Math.floor(raw*(100-utility(m,1)*2)/100))
 }
-const studyTabs=[[0,1,5,2,4],[15,6,3,7,8,9,10,11,16,12,13,14]];
+const studyTabs=[[0,1,5,2,4,17,18,19,20,21,22,23],[15,6,3,7,8,9,10,11,16,12,13,14]];
+
 function canResearch(m,tab){
 if(tab===undefined)return canResearch(m,0)||canResearch(m,1);
 if(tab===1&&jobs(m).length>=facilities(m))return false;
@@ -1038,8 +1080,9 @@ const schoolBonus={
 };
 const harmNames=['해파리','가오리 돌진','바위 게','독침 포격','해마','보스 공격','유빙 충돌','낙뢰','강타','기타'];
 const rescueTips=['폭발이나 다중 광선으로 무리를 줄이세요.','냉각이나 공전 칼날로 접근을 늦추세요.','화상을 입히거나 껍질이 열릴 때 조준하세요.','복어를 먼저 누르거나 보호막·반사를 올려 보세요.','해마가 근접하기 전에 먼저 조준하세요.','포효 중 보스를 3번 누르세요. 거인 사냥도 유효합니다.','해일을 아끼거나 칼날과 화상으로 유빙을 부수세요.','전령을 조준하거나 낙뢰 전에 해일을 쓰세요.','강타 예고가 뜰 때 해일로 끊거나 보호막을 보충하세요.','보강으로 내구도를 높이세요.'];
+function bossCurve(s,w){return 1+slope7[s]*.92*(w/30)**2*(w===25&&s>=9?.84:w===25?.93:1)}
 function enemyPower(s,depth){
- return [1.1,1.98,3.14,3.95,4.08][Math.min(4,s)]*(1+.125*depth+.023*depth*depth+.092*Math.max(0,depth-4)**2)*(s===3?Math.pow(1.09,Math.max(0,depth-8)):1)
+ return seaPower[s]*(s===3?1:1+slope7[s]*(depth/11)**1.9)*(1+.125*depth+.023*depth*depth+.092*Math.max(0,depth-4)**2)*(s===3?Math.pow(1.09,Math.max(0,depth-8)):1)
 }
 const guides=[
  ['새끼 크라켄','소용돌이',0,'주변 적을 표적 쪽으로 끌어당깁니다.','불꽃 소용돌이','끌어모은 자리에 폭발이 일어납니다.','#df95ff'],
@@ -1097,14 +1140,14 @@ function petPoint(v){
 }
 class Voyage{
 constructor(meta,stage,seed=Date.now(),save=null,perks=[]){
-this.meta=meta;this.tech=meta.lab.slice();this.fx=()=>{};
+this.meta=meta;this.tech=meta.lab.slice();this.econ=marketRanks(meta);this.repeats=[];this.spec7=[0,0,0,0,0,0];this.fx=()=>{};
 this.shield=0;this.volley=0;this.nextRepair=3;this.storm=0;this.tab=0;
 this.lastPay=0;this.invested=0;this.ledger=[0,0,0,0];this.stats={dealt:0,blocked:0,income:0};
 this.rescued=false;this.guardUntil=0;this.deliveries=0;this.nextDrop=1;
 this.mode=stage===3?12:30;this.benefits={starter:false,navigator:false};this.bountyParts=0;
 this.device=loadout(meta);this.tune=deviceRank(meta,this.device);this.orbitReady=0;this.intercepts=0;
 this.reefsBroken=0;this.iceBroken=0;this.iceHits=0;this.reefId=0;this.floes=[];this.reefCount=0;this.iceCount=0;this.raised=0;this.iceSent=0;
-this.autoIn=1.5;this.autoStep=0;this.autoBought=0;this.autoLast=-1;this.bonusParts=0;this.pearlBonus=0;this.bonusRate=5*utility(meta,2);
+this.autoIn=1.5;this.autoStep=0;this.early7=0;this.autoBought=0;this.autoLast=-1;this.bonusParts=0;this.pearlBonus=0;this.bonusRate=5*utility(meta,2);
 this.sigils=save?[]:loadRunes(meta);this.runic=save?0:utility(meta,8);this.moonBonus=0;this.lastRune=-1;this.runeTime=-10;
 this.final=0;this.stopped=0;this.strikes=0;this.fastReefs=0;this.perfectIce=0;this.checkpoint=save?null:[0,0,0,0,0];
 this.bonds=0;this.triggers=Array(12).fill(0);this.master=Array(8).fill(0);this.harm=Array(10).fill(0);this.highChain=0;this.maxCoins=0;this.bossKills=0;this.goal=-1;this.emergency=0;this.events=0;this.awards=0;
@@ -1112,6 +1155,7 @@ this.z={volcano:0,returns:0,clean:0,stolen:0,treasure:0,caught:0,bounces:0,toget
 this.guide=null;this.egg6=0;this.scales6=0;
 this.inherited6=+(!!save&&!save.z);
 if(save){Object.assign(this,JSON.parse(JSON.stringify(save)));
+if(!save.econ)this.econ=marketRanks({});
 if(!Number.isInteger(save.bonusRate))this.bonusRate=0;
 if(!save.mode){this.mode=8;this.nextRepair=this.t+3}
 this.lv=upgrades.map((u,i)=>clamp(Math.trunc(this.lv[i])||0,0,u[4]));foldBlessings(this);
@@ -1120,7 +1164,7 @@ if(!Number.isInteger(save.device)||!deviceOpen(meta,this.device)){this.device=-1
 this.tune=clamp(Math.trunc(this.tune)||0,0,deviceLimit(meta));
 if(!Array.isArray(this.floes))this.floes=[];
 this.charge=clamp(this.charge,0,this.battery);return}
-this.seed=seed>>>0||1;this.stage=stage;this.form='';this.hits=0;this.incoming=0;this.novaAt=0;this.lv=upgrades.map(()=>0);this.wave=0;this.gold=36+5*meta.lab[3];
+this.seed=seed>>>0||1;this.stage=stage;this.form='';this.hits=0;this.incoming=0;this.novaAt=0;this.lv=upgrades.map(()=>0);this.wave=0;this.gold=36+10*meta.lab[3];
 this.benefits.starter=perks.includes('starter');
 this.benefits.navigator=perks.includes('navigator');
 if(this.benefits.starter)this.gold+=30;
@@ -1303,7 +1347,8 @@ get rate(){return valueAt(this,1,this.lv[1])}
 get critical(){return valueAt(this,3,this.lv[3])/100}
 get range(){return valueAt(this,5,this.lv[5])-(this.event===4&&this.elapsed>3&&this.elapsed<9?38:0)}
 get orbitRadius(){return this.storm>this.t&&this.deep(6)?76+60*Math.sin((this.storm-this.t)*TAU/5)**2:76}
-get blades(){return this.lv[12]}
+get blades(){return valueAt(this,12,this.lv[12])}
+get bladeRate(){return 2.25+.105*this.lv[12]}
 chooseGuide(i,n){
  const g=guides[i];
  this.guide=g&&n?{id:i,age:n,match:+this.sigils.some(r=>r[0]===g[2]),at:this.t+2,casts:0,linked:0,ult:0,last:-10}:null
@@ -1396,7 +1441,7 @@ tagFoe(e,i){
  const f=this.land,s=this.sector,w=this.wave;
  if(this.dual&&i<2){
   const a=i?this.swellAngle+Math.PI:this.swellAngle,d=i?152:128;
-  const pool=Math.round([0,0,760,1250,2000,3400][w/5-1]*3.2);
+  const pool=Math.round([0,0,760,1250,2000,3400][w/5-1]*bossPower[this.stage]*bossCurve(this.stage,w));
   Object.assign(e,{kind:5,dual:i+1,escort:0,roar:0,taps:0,roarAt:i?11:6,burstAt:i?6.5:3,windup:0,exposed:0,atk:1,healAt:5,a,d,x:d*Math.cos(a),y:d*Math.sin(a),speed:i?5:9,hp:Math.round(pool*(i?.46:.54)),max:Math.round(pool*(i?.46:.54))})
  }else if(s===9&&e.kind===5)Object.assign(e,{aspect:w===10?2:1,healAt:5});
  if(s===6&&e.kind!==5&&e.kind!==6&&!this.mass&&(i%4===1||this.boss&&i%3===0))e.haunt=1;
@@ -1561,7 +1606,7 @@ get mass(){return this.campaign&&this.wave%5===3}
 get depth(){return this.campaign?stepDepth(this.wave):this.wave}
 get evo1(){return this.campaign?5:4}
 get evo2(){return this.campaign?15:8}
-get basicPearl(){return this.campaign?voyageTable[this.wave-1][3]+[0,2,5,0,8][Math.min(4,this.stage)]+(this.boss?Math.min(4,this.stage)*2:0):wavePearls(this.stage,this.wave,this.boss)}
+get basicPearl(){return this.campaign?voyageTable[this.wave-1][3]+pearlStep[this.stage]+(this.boss?Math.min(12,this.stage)*2:0):wavePearls(this.stage,this.wave,this.boss)}
 get bossName(){return this.campaign&&this.wave!==30?waveTitles[this.wave-1]:seas[this.stage][2]}
 waveEvent(w){
  if(!this.campaign||this.stage===10&&w===26||![7,11,16,22,26].includes(w))return 0;
@@ -1613,7 +1658,7 @@ sendWave(){
  const r=creatures[kind],d=b?132:175+this.rand()*12,L=this.depth-1;
  const power=enemyPower(s,L);
  let hp=Math.round(r[1]*power*(big?2.4:herald?.8:1));
- if(b)hp=Math.round([180,390,760,1250,2000,3400][j]*[1,1.7,2.45,1,3.2][Math.min(4,s)]);
+ if(b)hp=Math.round([180,390,760,1250,2000,3400][j]*bossPower[s]*bossCurve(s,w));
  const jackpot=this.boss?Math.floor(this.coinPool*.54):this.event===3?Math.floor(this.coinPool*.15):0;
  const base=this.coinPool-jackpot;
  const coins=Math.floor((i+1)*base/this.count)-Math.floor(i*base/this.count)+(b||big?jackpot:0);
@@ -1684,7 +1729,7 @@ growReef(){
 const group=this.enemies.filter(e=>e.hp>0&&e.kind!==6);
 const anchor=group.find(e=>e.kind===5)||group[0];
 const a=anchor?anchor.a+(this.raised?-.31:.23):this.rand()*TAU,d=121;
-const hp=Math.round((68+this.depth*11)*(this.boss?1.28:1)*(this.stage===3?1.7:1));
+const hp=Math.round((68+this.depth*11)*(this.boss?1.28:1)*(this.stage===3?1.7:this.stage===10?2.4:1));
 const x=d*Math.cos(a),y=d*Math.sin(a);
 this.reefId=++this.serial;this.raised++;
 this.enemies.push({kind:6,id:this.reefId,x,y,d,a,hp,max:hp,flash:0,roar:0,slow:0,frost:0,orb:0,born:this.t});
@@ -1734,7 +1779,7 @@ o.d=28+153*o.left/o.life;
 o.x=Math.cos(o.a)*o.d;o.y=Math.sin(o.a)*o.d;
 if(o.d<=96&&o.d>=56&&o.cut<=0){
 for(let i=0;i<this.blades;i++){
-const a=this.t*2.45+TAU*i/this.blades;
+const a=this.t*this.bladeRate+TAU*i/this.blades;
 if((o.x-this.orbitRadius*Math.cos(a))**2+(o.y-this.orbitRadius*Math.sin(a))**2<32*32){
 this.chip(o,this.t<this.storm?100:50);o.cut=.32;break
 }
@@ -1754,8 +1799,10 @@ if(this.floes.length)this.floes=this.floes.filter(o=>o.hp>0)
 }
 combo(i){const [,a,n,b,m]=combos[i];return this.lv[a]>=n&&this.lv[b]>=m}
 cost(i,n=this.lv[i]){
-let [, ,base,growth,max]=upgrades[i];
-return n>=max?Infinity:Math.round(base*Math.pow(growth,n)*(i===23?1:1-valueAt(this,23,this.lv[23])/100))
+const [, ,base,linear,max,,curve]=upgrades[i];
+if(n>=max)return Infinity;
+const reduction=i===23?1:1-valueAt(this,23,this.lv[23])/100;
+return Math.max(1,Math.round((base+linear*n+curve*n*n)*reduction*(1-this.econ[3]*.005)))
 }
 upgrade(i,bulk=1){
 if(!['live','evolve'].includes(this.phase)||!upgrades[i])return false;
@@ -1765,29 +1812,32 @@ let old=combos.map((_,j)=>this.combo(j));
 const was=combos.map((_,j)=>this.deep(j));
 this.gold-=q.cost;this.lv[i]+=q.count;this.invested+=q.cost;
 this.ledger[i===2?2:i<7?0:i<13?1:i<18?2:3]+=q.cost;
-if(i===2)this.heal(12*q.count);
-if(i===14)this.shield+=q.count*6;
+if(i===2)this.heal(8*q.count);
+if(i===14)this.shield+=q.count*4;
 if(i===10&&rank(this.lv[10])!==rank(this.lv[10]-q.count))this.nextFrost=this.t+.5;
 this.fx('upgrade',i,q.count);combos.forEach((combo,j)=>{if(!old[j]&&this.combo(j))this.fx('combo',combo)});
 combos.forEach((_,j)=>{if(!was[j]&&this.deep(j)){if(this.goal===j)this.goal=-1;this.fx('signal','심화 완성 · '+mastery[j][0])}});
 return true
 }
+get payPercent(){return this.bonusRate+(this.boss?this.econ[6]*10:0)}
 get waveReward(){
 const base=this.basicPearl;
-return base+Math.floor((this.bonusParts+base*this.bonusRate)/100)
+return base+Math.floor((this.bonusParts+base*this.payPercent)/100)
 }
 assist(dt){
 const mode=autoPlan(this.meta);if(!mode)return;
 this.autoIn-=dt;if(this.autoIn>0)return;
 this.autoIn=1.5;
-const priority=mode===4?priorities(this):planIds[mode],reserve=mode===4?blueprint(this.meta)[1]:20;
+const seedBuys=[7,9,11,0,7,9,10,18,11,19,1,18,12,22,20,12,19,22,20,11,21,10,7,23,9,0,2,15,18,2,15,3,21];
+const opening=mode===1&&this.wave<=13&&this.early7<seedBuys.length;
+const priority=opening?[seedBuys[this.early7]]:mode===4?priorities(this):planIds[mode],reserve=mode===4?blueprint(this.meta)[1]:20;
 for(let j=0;j<priority.length;j++){
 const i=priority[(this.autoStep+j)%priority.length];
 const cost=this.cost(i);
-if(!Number.isFinite(cost))continue;
-if(this.gold<cost+reserve)return;
+if(!Number.isFinite(cost)){if(opening)this.early7++;continue}
+if(this.gold<cost+(opening?0:reserve))return;
 if(this.upgrade(i)){
-this.autoStep=(this.autoStep+j+1)%priority.length;
+if(opening)this.early7++;else this.autoStep=(this.autoStep+j+1)%priority.length;
 this.autoBought++;this.autoLast=i
 }
 return
@@ -1795,7 +1845,7 @@ return
 }
 heal(n){let old=this.hp;this.hp=Math.min(this.hp+n,this.maxHp);if(this.hp>old)this.fx('heal',this.hp-old)}
 newWave(){
-this.phase='live';this.wave++;this.shield=valueAt(this,14,this.lv[14]);this.supply=null;
+this.repeats=[];this.phase='live';this.wave++;this.shield=valueAt(this,14,this.lv[14]);this.supply=null;
 if(this.form==='tide'&&this.final===1)this.shield+=Math.ceil(this.maxHp*.12);
 this.elapsed=0;this.count=10+this.wave*2+Math.min(3,this.stage)*2;
 this.rule=this.mode===12?hazard(this.wave,this.stage):'';this.sent=0;this.spawnTime=.55;this.focus=0;
@@ -1839,7 +1889,7 @@ if(this.reefId&&type!=='break'&&this.protectedBy(e,this.reef))n*=.5;
 if(type!=='break'){
 if(this.campaign)n=this.defendBoss(e,n,type);
 if(e.kind===2&&this.rule==='shell'&&!(e.burn>0||e.solar>0)&&type!=='crit'&&(!this.campaign||this.t<(e.born+3)||((this.t-e.born)%5)<3))n*=.56;
-if(e.burn>0)n*=1+rank(this.lv[11])*.04;
+if(e.burn>0)n*=1+rank(this.lv[11])*.025;
 if(e.kind===5)n*=(1+valueAt(this,6,this.lv[6])/100)*(this.form==='flare'&&this.final===2?1.2:1);
 if(e.burn>0&&e.chill>0&&this.combo(1))n*=1.15
 }
@@ -1851,13 +1901,15 @@ if(this.stage===4&&e.kind===5&&e.hp>0&&e.hp<=e.max/2&&!e.called){e.called=1;e.ca
 if(e.hp<=0&&e.call>0)this.stopStorm(e);
 this.fx('hit',e,n,type);
 if(e.hp>0)return;
+if(e.burn>0&&this.lv[11]>=5)this.scatter(e);
 if(this.campaign&&this.stage>=5)this.zoneDeath(e);
 if(e.free){this.fx('drift',e);return}
 const base=this.campaign?e.coins:creatures[e.kind][4];
 if(e.kind===5)this.bossKills++;
 if(e.arm){const boss=this.enemies.find(o=>o.kind===5&&o.hp>0);if(boss&&boss.roar<=0){boss.roarAt+=2;this.fx('signal','촉수 제거 · 포효 2초 지연')}}
-this.bountyParts+=base*valueAt(this,18,this.lv[18]);
-const value=base+Math.floor(this.bountyParts/100);this.bountyParts%=100;
+const bonus=this.econ[0]*6+(this.mass?this.econ[4]*12:0)+(e.kind===5?this.econ[5]*14:0);
+this.bountyParts=Math.round(this.bountyParts*100+base*((100+valueAt(this,18,this.lv[18]))*(100+bonus)-10000))/100;
+const value=base+Math.floor(this.bountyParts/100);this.bountyParts=Math.round(this.bountyParts*100)%10000/100;
 this.gold+=value;this.total+=value;this.kills++;
 this.stats.income+=value-base;
 if(this.mass){
@@ -1867,7 +1919,7 @@ if(this.mass){
 if(this.chain>this.highChain){this.highChain=this.chain;this.maxCoins=this.chainGold}
 }
 if(this.kills%5===0&&this.lv[17])this.heal(valueAt(this,17,this.lv[17]));
-if(e.burn>0||e.solar>0)for(const floe of this.floes)this.chip(floe,20+this.lv[11]*4);
+if(e.burn>0||e.solar>0)for(const floe of this.floes)this.chip(floe,Math.min(100,20+this.lv[11]*4));
 this.gainCharge(1.25);this.fx('dead',e,value)
 }
 expireChest(){
@@ -1909,34 +1961,83 @@ if(e.kind!==6){if(!e.roar)e.d=Math.min(188,e.d+(e.kind===5?9:42));e.slow=Math.ma
 }
 return true
 }
+ignite(e,ttl,hit){
+ const n=this.lv[11],limit=n>=8?3:n>=3?2:1;
+ const before=e.burn>0?(e.heat||1):0;
+ e.heat=Math.min(limit,hit?before+1:Math.max(1,before));
+ e.burn=Math.max(e.burn||0,ttl);
+ if(hit&&n>=8&&e.heat===3&&e.hp>0&&this.t>=(e.flared||0)){
+  e.flared=this.t+1.6;this.spec7[4]++;this.blastAt(e,41,.75)
+ }
+}
+scatter(e){
+ const near=this.enemies.filter(o=>o.hp>0&&o!==e&&o.kind!==6&&Math.hypot(o.x-e.x,o.y-e.y)<=65)
+ .sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y)).slice(0,this.lv[11]>=12?4:2);
+ if(near.length){this.spec7[4]++;this.fx('spread7',e,near);for(const o of near)this.ignite(o,2,false)}
+}
+arc7(e,n){
+ const list=[],limit=valueAt(this,8,n);
+ let src=e;
+ for(let k=0;k<limit;k++){
+  let best=null,min=Infinity;
+  for(const o of this.enemies){
+   if(o===e||o.hp<=0||list.includes(o))continue;
+   const d=(o.x-src.x)**2+(o.y-src.y)**2;
+   if(d<min){min=d;best=o}
+  }
+  if(!best)break;
+  list.push(best);src=best
+ }
+ if(list.length)this.fx('bolt',list,e);
+ const factor=arcFactor(n)+(this.combo(2)?.15:0);
+ if(e.kind===6&&e.hp>0){this.fx('bolt',[e]);this.damage(e,this.power*factor,'bolt')}
+ for(const o of list){
+  this.damage(o,this.power*factor,'bolt');
+  if(n>=5&&o.kind<5&&o.hp>0)o.stun=Math.max(o.stun||0,.35)
+ }
+ if(n>=8&&list.length&&e.hp>0){
+  this.spec7[1]++;this.fx('bolt',[e],src,list.length);this.damage(e,this.power*(.65+(n>=12?.08*list.length:0)),'bolt')
+ }
+ if(this.deep(2)&&this.volley%4===0){
+  const target=list.at(-1)||e;this.proc(2,target);this.fx('bolt',[target]);this.blastAt(target,50,.9,'bolt')
+ }
+}
 fire(e,main){
 if(main)this.volley++;
-let l=this.lv,crit=this.rand()<this.critical+(main&&e.kind===5&&this.combo(3)?.20:0);
-let flare=this.form==='flare'&&(main?++this.hits:this.hits)%4===0;
+const l=this.lv,crit=this.rand()<Math.min(1,this.critical+(main&&e.kind===5&&this.combo(3)?.20:0));
+const flare=this.form==='flare'&&(main?++this.hits:this.hits)%4===0;
 this.fx('shot',e,main,crit,flare);
-let strength=main?1:[0,.30,.40,.50][rank(l[7])];
+const strength=main?1:splitFactor(l[7]);
+if(l[11])this.ignite(e,main?3:1.5,true);
 this.damage(e,this.power*(flare?(main?2.2:1.7):1)*(crit?valueAt(this,4,l[4]):1)*strength,crit||flare?'crit':'normal');
 if(l[10])e.chill=1.8;
+if(main&&l[10]>=8&&e.frost>0&&this.t>=(e.shardAt||0)){
+ e.shardAt=this.t+1.6;this.spec7[3]++;this.fx('ice7',e);
+ for(const o of this.enemies)if(o.hp>0&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<=59){
+  if(l[10]>=12)o.chill=1.8;
+  this.damage(o,this.power*.65,'ice')
+ }
+}
+if(!main&&l[7]>=8){
+ let back=null;
+ for(const o of this.enemies)if(o.hp>0&&o.d>e.d&&(!back||o.d<back.d)&&Math.abs(o.x*e.y-o.y*e.x)<18*e.d&&o.x*e.x+o.y*e.y>0)back=o;
+ if(back){this.spec7[0]++;this.fx('pierce7',e,back);this.damage(back,this.power*strength*.7,'pulse')}
+}
 if(main&&flare&&this.final===1){this.fx('boom',e,64,false);for(const u of this.enemies)if(u!==e&&u.hp>0&&Math.hypot(u.x-e.x,u.y-e.y)<64)this.damage(u,this.power*.85,'fire')}
-if(l[11])e.burn=Math.max(e.burn||0,main?3:1.5);
 if((main||this.combo(0))&&l[9]){
-let radius=[0,32,40,48][rank(l[9])];this.fx('boom',e,radius,!main);
-let amount=this.power*valueAt(this,9,l[9])/100;
-for(let other of this.enemies)if(other!==e&&Math.hypot(other.x-e.x,other.y-e.y)<radius)this.damage(other,amount,'fire')
+ const radius=explosionRadius(l[9]);this.fx('boom',e,radius,!main);
+ const factor=valueAt(this,9,l[9])/100*(main?1:.65);
+ for(const o of this.enemies)if(o!==e&&o.hp>0&&Math.hypot(o.x-e.x,o.y-e.y)<radius){
+  this.damage(o,this.power*factor,'fire');
+  if(main&&l[9]>=5)this.pushFrom(o,e.x,e.y,7)
+ }
+ if(main&&l[9]>=8)this.repeats.push({at:this.t+.3,x:e.x,y:e.y,r:radius*(l[9]>=12?1.35:1),power:factor*.55})
 }
-if(main&&l[8]&&this.volley%(this.combo(2)?2:3)===0){
-let list=this.enemies.filter(o=>o!==e&&o.hp>0).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y)).slice(0,l[8]);
-if(list.length)this.fx('bolt',list,e);
-const factor=[0,.40,.55,.70][rank(l[8])]+(this.combo(2)?.15:0);
-if(e.kind===6&&e.hp>0){this.fx('bolt',[e]);this.damage(e,this.power*factor,'bolt')}
-for(let other of list)this.damage(other,this.power*factor,'bolt')
-if(this.deep(2)&&this.volley%4===0){
- const target=list.at(-1)||e;this.proc(2,target);this.fx('bolt',[target]);this.blastAt(target,50,.9,'bolt')
-}
-}
+if(main&&l[8]&&this.volley%(this.combo(2)?2:3)===0)this.arc7(e,l[8]);
 if(main)this.deepShot(e);
 if(main&&this.device===0&&this.volley%5===0)this.pulse(e)
 }
+
 get canDrop(){return this.phase==='live'&&this.deliveries<3&&this.wave>=this.nextDrop}
 supplyDrop(){
 if(!this.canDrop)return false;
@@ -1961,6 +2062,7 @@ this.fx('reflect',source);this.damage(source,this.power*valueAt(this,16,this.lv[
 if(this.form==='tide'&&++this.incoming%4===0){
 this.stats.blocked+=n;this.gainCharge(4);this.fx('guard');return
 }
+if(this.campaign)n=Math.round(n*seaDamage[this.stage]);
 let raw=n;n=Math.max(1,Math.round(n*(1-valueAt(this,13,this.lv[13])/100)));
 const hadShield=this.shield>0;
 let absorbed=Math.min(n,this.shield);this.shield-=absorbed;n-=absorbed;
@@ -1982,13 +2084,13 @@ if(!this.hp)this.phase='lost'
 finishWave(){
 if(this.practice){this.phase='tested';return}
 this.waveScales();
-this.lastPay=valueAt(this,19,this.lv[19])+(this.combo(5)?6:0)+Math.min(Math.floor(this.gold*valueAt(this,20,this.lv[20])/100),this.lv[20]*(this.combo(5)?12:6));
-if(this.deep(5)&&this.wave!==this.end){
- this.bankShield=Math.min(12,Math.floor((this.lastPay-6-valueAt(this,19,this.lv[19]))/2));
-}
+const gift=this.combo(5)?6:0, supply=valueAt(this,19,this.lv[19])+gift;
+const interest=Math.min(Math.floor((this.gold+supply)*valueAt(this,20,this.lv[20])/100),this.lv[20]*(6+this.econ[2])*(gift?2:1));
+this.lastPay=supply+interest;
+if(this.deep(5)&&this.wave!==this.end)this.bankShield=Math.min(12,Math.floor(interest/2));
 this.gold+=this.lastPay;this.stats.income+=this.lastPay;
 const reward=this.basicPearl,bonus=this.waveReward-reward;
-this.bonusParts=(this.bonusParts+reward*this.bonusRate)%100;
+this.bonusParts=(this.bonusParts+reward*this.payPercent)%100;
 this.pearlBonus+=bonus;this.earned+=reward+bonus;
 if(this.wave===this.end){
 this.earned+=this.meta.wins[this.stage]?8:20;this.meta.wins[this.stage]=(this.meta.wins[this.stage]||0)+1;this.phase='won'
@@ -1997,12 +2099,16 @@ this.fx('clear')
 }
 tick(dt){
 if(this.phase!=='live')return;
-this.t+=dt;let prior=this.elapsed;this.elapsed+=dt;
+this.t+=dt;
+while(this.repeats.length&&this.repeats[0].at<=this.t){
+ const q=this.repeats.shift();this.spec7[2]++;this.blastAt(q,q.r,q.power,'fire')
+}
+let prior=this.elapsed;this.elapsed+=dt;
 if(this.meta.plan)this.assist(dt);
 if(this.guide)this.petTick();
 if(!this.sealed&&this.sigils.length)this.castRunes();
 if(this.chargedSky){this.stormTick(dt);if(!this.hp)return}
-this.gainCharge(dt*2.55*(1+valueAt(this,22,this.lv[22])/100+this.tech[4]*.06));
+this.gainCharge(dt*2.55*(1+valueAt(this,22,this.lv[22])/100+this.tech[4]*.025));
 if(this.stage>0){this.seaTick(dt);if(this.phase==='lost')return}
 if(this.elapsed>=6&&prior<6&&!this.boss){
 let a=this.rand()*TAU;this.supply={x:Math.cos(a)*86,y:Math.sin(a)*86};if(this.benefits.navigator)this.collect()
@@ -2025,7 +2131,7 @@ if(e.chill>0)e.chill-=dt;
 if(e.frost>0)e.frost-=dt;
 if(e.solar>0){this.damage(e,Math.min(e.solar,dt)*this.power*.13,'dot');e.solar-=dt;if(e.hp<=0)continue}
 if(e.ember>0){this.tickEmber(e,dt);if(e.hp<=0)continue}
-if(e.burn>0){this.damage(e,Math.min(dt,e.burn)*this.power*valueAt(this,11,this.lv[11])/100,'dot');e.burn-=dt;if(e.hp<=0)continue}
+if(e.burn>0){this.damage(e,Math.min(dt,e.burn)*this.power*valueAt(this,11,this.lv[11])*(e.heat||1)/100,'dot');e.burn-=dt;if(e.hp<=0)continue}
 if(e.kind===6)continue;
 if(e.stun>0){e.stun-=dt;continue}
 if(e.kind===5){
@@ -2059,8 +2165,8 @@ e.atk=e.kind===3?(this.rule==='spit'?1.7:2.5):1.45
 if(this.phase==='lost')return;
 e.x=Math.cos(e.a)*e.d;e.y=Math.sin(e.a)*e.d;
 if(e.orb<=0&&this.blades)for(let j=0;j<this.blades;j++){
-let a=this.t*2.45+TAU*j/this.blades;
-if(Math.hypot(e.x-this.orbitRadius*Math.cos(a),e.y-this.orbitRadius*Math.sin(a))<(e.kind===5?38:24)){this.damage(e,this.power*[0,.55,.70,.85][rank(this.lv[12])]*(this.t<this.storm?2:1),'orb');e.orb=.55;break}
+let a=this.t*this.bladeRate+TAU*j/this.blades;
+if(Math.hypot(e.x-this.orbitRadius*Math.cos(a),e.y-this.orbitRadius*Math.sin(a))<(e.kind===5?38:24)){this.damage(e,this.power*(.39+.042*this.lv[12])*(this.t<this.storm?(this.lv[12]>=12?3:2):1),'orb');e.orb=this.lv[12]>=8?.38:.6;if(this.lv[12]>=5&&e.hp>0&&e.kind<5&&(e.cutAt||0)<=this.t){this.spec7[5]++;e.cutAt=this.t+2;this.pushFrom(e,0,0,12);this.fx("chip",e)}break}
 }
 }
 for(let b of this.bullets){
@@ -2084,11 +2190,17 @@ this.novaAt=this.t+(this.final===1?1.9:2.6)
 }
 const ice=rank(this.lv[10]);
 if(ice&&this.t>=this.nextFrost){
-for(let e of alive){e.frost=ice===2?2:1.5;this.damage(e,this.power*ice*.15,'ice')}
-this.nextFrost=this.t+(ice===1?7:6);this.fx('frost')
+for(let e of alive){e.frost=ice===2?2:1.5;this.damage(e,this.power*(.06+.03*this.lv[10]),'ice')}
+this.nextFrost=this.t+Math.max(3,7.4-.24*this.lv[10]);this.fx('frost')
 }
 if(this.cd<=0){
-let n=0;for(let e of alive)if(e.hp>0&&n<1+this.lv[7]){this.fire(e,n===0);n++}
+let n=0;
+const slots=valueAt(this,7,this.lv[7]),first=alive.find(o=>o.hp>0);
+for(const e of alive)if(e.hp>0&&n<1+slots){this.fire(e,n===0);n++}
+if(first?.hp>0&&this.lv[7]>=5&&slots+1>n){
+ const spare=slots+1-n;this.spec7[0]++;this.fx('focus7',first,spare);
+ this.damage(first,this.power*spare*(this.lv[7]>=12?.26:.16),'pulse')
+}
 if(n)this.cd=1/this.rate+(this.cd> -dt?this.cd:0)
 }
 }
@@ -2232,7 +2344,7 @@ if(supply>2){dot(28,1,2,'#ffe280');radiance(28,1,7,'#ffb749')}
 c.restore()
 }
 }
-const lightSteps=[0,1,4,9,16,26];
+const lightSteps=[0,1,5,15,35,66];
 const lightRank=n=>lightSteps.reduce((r,at,i)=>n>=at?i:r,0);
 function towerParts(v){
 const lv=v?.lv||[];
@@ -3374,9 +3486,29 @@ branch.lineTo(a+q*nx*.63,b+q*ny*.63);branch.lineTo(a+nx*q+dx*.11,b+ny*q+dy*.11)
 }
 path.lineTo(x,y);return [path,branch]
 }
+function trace7(f,p,q){
+ const {u,v,x,y,color,ember}=f,t=Math.min(1,p*(ember?1.2:2.3)),h=ember?24:5;
+ const pos=a=>[u+(x-u)*a,v+(y-v)*a-h*Math.sin(Math.PI*a)];
+ c.lineCap='round';
+ for(let j=0;j<2;j++){
+  c.beginPath();
+  for(let i=0;i<=8;i++){
+   const [a,b]=pos(Math.max(0,t-(8-i)*(ember?.055:.13)));
+   if(i)c.lineTo(a,b);else c.moveTo(a,b)
+  }
+  c.strokeStyle=j?'#fffbd9':color;c.globalAlpha=j?q:q*.55;c.lineWidth=j?1.2:4.7;c.stroke()
+ }
+ const [a,b]=pos(t);c.globalAlpha=Math.min(1,q*3);
+ radiance(a,b,13,color,.9);fxStar(a,b,3.5,color,p*3)
+}
+
 function impact(event,a,b,d,flared=false){
 flashEmblem(event,b,flared);
 switch(event){
+case 'focus7':{const [u,v]=gunPosition();for(let k=0;k<Math.min(3,b);k++)addFx('trace7',a.x,a.y,'#ffe796',.29,{u:u+(k%2?1:-1)*(11+k*3),v:v-4,age:-k*.024});break}
+case 'pierce7':addFx('trace7',b.x,b.y,'#87f4ff',.24,{u:a.x,v:a.y,age:-.05});break;
+case 'spread7':for(const o of b)addFx('trace7',o.x,o.y,'#ff9132',.35,{u:a.x,v:a.y,ember:true});break;
+case 'ice7':addFx('wave',a.x,a.y,'#a0faff',.34,{r:59});addFx('burst',a.x,a.y,'#93eaff',.42);break;
 case 'stormCall':banner(a.kind===5?'폭풍 소환 · 해일로 차단':'전령 해마 출현 · 조준 또는 해일');break;
 case 'reefUp':addFx('wave',a.x,a.y,'#ffa784',.6,{r:98});break;
 case 'reefDown':addFx('blast',a.x,a.y,'#ff9260',.47,{r:75});addFx('burst',a.x,a.y,'#ff7898',.58);sound('boom');break;
@@ -3440,7 +3572,7 @@ case 'frost':addFx('frost',0,0,'#8cefff',.91);sound('ice');break;
 case 'bolt':{
 let [u,v]=b?[b.x,b.y]:gunPosition(),i=0;
 for(let e of a){
-const f=addFx('arc',e.x,e.y,arcInk,.295,{age:-(b?.05:0)-i*.032});
+const f=addFx('arc',e.x,e.y,arcInk,.295,{age:-(b?.05:0)-((d||0)+i)*.032,returning:!!d});
 if(f)f.forks=[buildFork(e.x,e.y,u,v,f.seed*317),buildFork(e.x,e.y,u,v,f.seed*733)];
 u=e.x;v=e.y;i++
 }
@@ -3544,7 +3676,7 @@ artStamp('c9',f.x,f.y,42*q+8,0,q,f.seed);
 const [linework,branches]=f.forks[p<.29||p>.65?0:1];
 c.lineJoin='round';
 c.lineWidth=11*q;c.strokeStyle='#8737ff4a';c.stroke(linework);
-c.lineWidth=5.4*q;c.strokeStyle='#bc6cff';c.stroke(linework);
+c.lineWidth=5.4*q;c.strokeStyle=f.returning?'#62fce4':'#bc6cff';c.stroke(linework);
 c.lineWidth=2*q;c.strokeStyle='#f8f2ff';c.stroke(linework);
 c.lineWidth=1.3*q;c.strokeStyle='#debaff';c.stroke(branches);
 radiance(f.x,f.y,25,f.color,q);fxStar(f.x,f.y,13*q,'#e5d8ff',p+.37);
@@ -3669,7 +3801,7 @@ function bladeTrail(v){
 const n=v.blades,hot=v.storm>v.t,col=hot?waveInk:'#ffd260';
 ring(0,0,v.orbitRadius,col+'46',1);
 for(let i=0;i<n;i++){
-const a=v.t*2.45+TAU*i/n;
+const a=v.t*v.bladeRate+TAU*i/n;
 local(0,0,1,a);
 const length=Math.min(.81,TAU/n*.86);
 for(let j=0;j<6;j++)ring(0,0,v.orbitRadius,col+['c9','a7','85','63','41','20'][j],(hot?5:3.6)*(1-j/6),-length*(j+1)/6,-length*j/6);
@@ -3684,11 +3816,9 @@ fxStar(2,-1,6,'#ffffff',a);c.restore()
 function enemyAura(e,x,y,z,t){
 frozenRim(e,x,y,z,t);
 if(e.burn>0&&run.lv[11]){
-ring(x,y,14*z,'#bcff76',1.5);
-for(let j=0;j<3;j++){
-let h=(t*1.15+j*.35)%1;
-ring(x+(14-j*3)*z,y+(4-20*h)*z,1+1.8*h,'#cffa78',1.2)
-}
+const n=e.heat||1;
+ring(x,y,14*z,n===3?'#ff6944':'#ffae57',1.25);
+for(let j=0;j<n;j++){const xx=x+5*z*(j-(n-1)*.5);dot(xx,y+13*z,2.4*z,'#752019');dot(xx,y+13*z,1.6*z,'#fff597')}
 }
 if(e.burn>0){
 local(x-6*z,y-7*z,z);
@@ -3725,6 +3855,7 @@ c.save();c.globalAlpha=unit(q*2);
 if(f.type==='blast'&&f.side)c.globalAlpha*=fxDensity<.8 ? .49 : .71;
 if(f.type==='beam'&&!f.main&&!f.crit)c.globalAlpha*=.57;
 if(f.type==='beam')beamFx(f,p,q);
+else if(f.type==='trace7')trace7(f,p,q);
 else if(f.type==='arc')arcFx(f,p,q);
 else if(f.type==='loot'){
 const u=x+(-vw/scale*.39-x)*p*p,v=y+(vh/scale/2-y)*p*p-36*Math.sin(p*Math.PI);
@@ -4033,33 +4164,65 @@ if(refitting){setFold(false);save();}
 else if(run.phase==='evolve')evolvePanel();
 hud();layout()
 }
-function nextQuantity(){bulk=bulk===1?5:bulk===5?99:1;hud()}
+function nextQuantity(){bulk=bulk===1?5:bulk===5?Infinity:1;hud()}
+function skillSteps(i){
+ if(!traits[i])return [];
+ return steps.map((n,j)=>[n,traits[i][2][j]]).concat(talents[i]||[])
+}
+function skillRead(i,n){
+ if(!n)return '미습득';
+ const pct=x=>Math.round(x*1000)/10+'%';
+ switch(i){
+  case 7:return '추가 광선 '+valueAt(run,7,n)+'발 · 발당 '+pct(splitFactor(n));
+  case 8:return '전이 '+valueAt(run,8,n)+'명 · '+pct(arcFactor(n)+(run.combo(2)?.15:0));
+  case 9:return '반경 '+explosionRadius(n)+' · 피해 '+valueAt(run,9,n)+'%';
+  case 10:return '고리 '+Math.round(100*Math.max(3,7.4-.24*n))/100+'초 · 둔화 '+valueAt(run,10,n)+'%';
+  case 11:return '초당 '+valueAt(run,11,n)+'% · 최대 '+(n>=8?3:n>=3?2:1)+'겹';
+  case 12:return '칼날 '+valueAt(run,12,n)+'개 · 접촉 '+pct(.39+.042*n)
+ }
+ return ''
+}
+function cardValue(i,q,n,limit){
+ let x=q.now,y=q.after,suffix=units[i];
+ if(!limit&&x===y&&[7,8,12].includes(i)){
+  const pct=r=>Math.round(1000*(i===7?splitFactor(r):i===8?arcFactor(r)+(run.combo(2)?.15:0):(.39+.042*r)))/10;
+  x=pct(n);y=pct(n+q.count);suffix='%'
+ }
+ const arrow=' <i>→</i> ';
+ if(!limit&&i===1)suffix='';
+ return x+(limit?'':arrow+'<strong>'+y+'</strong>')+suffix
+}
+function skillInfo(i,n,q){
+ if(!talents[i])return '';
+ const after=q.count?n+q.count:n;
+ return '<div class="read7"><small>현재　'+skillRead(i,n)+'</small>'+(after===n?'':'<small>강화 후　'+skillRead(i,after)+'</small>')+'</div>'
+}
 function rankMarks(i,n,q){
-if(!traits[i])return '';
-const next=q.can?n+q.count:n;
-return '<span class="ranks'+(n>=5?' maxed':'')+'" aria-hidden="true">'+steps.map(s=>'<i class="'+(n>=s?'lit':next>=s?'next':'')+'"></i>').join('')+'</span>'
+ if(!traits[i])return '';
+ const next=q.can?n+q.count:n,rows=skillSteps(i);
+ return '<span class="ranks'+(n>=rows.at(-1)[0]?' maxed':'')+'" aria-hidden="true">'+rows.map(([s])=>'<i class="'+(n>=s?'lit':next>=s?'next':'')+'"></i>').join('')+'</span>'
 }
 function traitDetail(i,n,q){
-if(!traits[i])return '';
-const [,title,parts]=traits[i],r=rank(n);
-return '<div class="trait"><strong>'+title+'　·　'+(r===3?'각성':r?'발동 중':'1단계부터 발동')+'</strong>'+steps.map((step,j)=>{
-let state=j===r-1?'on':j===r?'due':'';
-let active=j===r-1?'현재':q.can&&step>n&&step<=n+q.count?'구매 시':'';
-return '<div class="'+state+'"><b>'+step+'단계</b><span>'+parts[j]+'</span>'+(active?'<span class="now">'+active+'</span>':'')+'</div>'
-}).join('')+'</div>'
+ if(!traits[i])return '';
+ const marks=skillSteps(i),coming=marks.find(([x])=>x>n);
+ return '<div class="trait trait7"><strong>'+traits[i][1]+'　·　'+(coming?'다음 변화 '+coming[0]+'단계':'모든 특성 발동')+'</strong>'+marks.map(([step,detail])=>{
+ const active=n>=step?'달성':q.can&&step<=n+q.count?'강화 시':'';
+ return '<div class="'+(n>=step?'on':step===coming?.[0]?'due':'')+'"><b>'+step+'단계</b><span>'+detail+'</span>'+(active?'<span class="now">'+active+'</span>':'')+'</div>'
+ }).join('')+'</div>'
 }
 function traitList(v){
-let active=Object.keys(traits).filter(i=>v.lv[i]);
-if(!active.length)return '<p>◆ 표시가 있는 강화를 올리면 1·3·5단계에 추가 효과가 적용됩니다.</p>';
-return '<div class="stack trait-list">'+active.map(i=>{
-const [,title,parts]=traits[i],r=rank(v.lv[i]);
-return '<div class="block"><div><strong>'+upgrades[i][0]+' · '+title+'</strong><small>'+parts[r-1]+'</small></div><b>'+(r===3?'각성':v.lv[i]+'단계')+'</b></div>'
-}).join('')+'</div>'
+ const active=Object.keys(traits).map(Number).filter(i=>v.lv[i]);
+ if(!active.length)return '<p>강화 버튼을 길게 누르면 단계별 효과를 확인할 수 있습니다.</p>';
+ return '<div class="stack trait-list">'+active.map(i=>{
+ const n=v.lv[i],all=skillSteps(i),next=all.find(([x])=>x>n);
+ return '<div class="block"><div><strong>'+upgrades[i][0]+' · '+n+'단계</strong><small>'+(talents[i]?skillRead(i,n)+' · ':'')+all.filter(([x])=>x<=n).at(-1)[1]+'</small>'+(next?'<small>다음 '+next[0]+'단계 · '+next[1]+'</small>':'')+'</div></div>'
+ }).join('')+'</div>'
 }
+
 function workshopPanel(v){
-let group=shops[v.tab],live=combos.filter((a,i)=>v.combo(i)).length;
+el('upgrades').classList.toggle('skills7',v.tab===1);let group=shops[v.tab],live=combos.filter((a,i)=>v.combo(i)).length;
 setHTML('starBank',icon('sun')+v.gold+(!v.practice&&autoPlan(meta)?'<i>자동</i>':''));setHTML('pearlBank',icon('pearl')+'+'+v.earned);
-const qty=bulk===99?'최대':bulk+'개';
+const qty=bulk===Infinity?'최대':bulk+'개';
 setHTML('bulk',icon('reload')+qty);el('bulk').setAttribute('aria-label','강화 구매 수량 '+qty+' · 변경');
 drawMenu(v);
 setHTML('tabs',shops.map(([name,k,color,ids],i)=>btn('tab-'+i,'<em style="color:'+color+'">'+icon(k)+'</em>'+name+(v.tab!==i&&ids.some(j=>v.cost(j)<=v.gold)?'<i></i>':''),(v.tab===i?'chosen':'')+(ids.some(j=>isTarget(v,j))?' goalTab':''))).join(''));
@@ -4069,8 +4232,8 @@ let [name,k,,,max]=upgrades[i],q=quote(v,i,bulk),limit=v.lv[i]>=max;
 let level=v.lv[i],extra=q.count>1?' +'+q.count:'';
 let linked=combos.some((r,j)=>v.combo(j)&&(r[1]===i||r[3]===i));
 return btn('up'+i,`${rankMarks(i,level,q)}<span class="uname"><em>${icon(k)}</em>${name}<small>${level}</small></span>
-<span class="diff">${q.now}${limit?'':' <i>→</i> <strong>'+q.after+'</strong>'}${units[i]}</span>
-<b>${limit?'MAX':icon('sun')+q.cost}${extra?'<small>'+extra+'</small>':''}</b>${linked?'<i class="linkmark">✦</i>':''}`,'up'+(isTarget(v,i)?' goalUp':'')+(q.can?' can':'')+(limit?' max':''),name+' '+level+'단계'+(traits[i]?' · '+traits[i][1]+' '+rank(level)+'/3':'')+(limit?' · 최대':' · 별빛 '+q.cost+'개'))
+<span class="diff">${cardValue(i,q,level,limit)}</span>
+<b>${limit?'MAX':icon('sun')+q.cost}${extra?'<small>'+extra+'</small>':''}</b>${linked?'<i class="linkmark">✦</i>':''}`,'up'+(isTarget(v,i)?' goalUp':'')+(q.can?' can':'')+(limit?' max':''),name+' '+level+'단계'+(traits[i]?' · '+traits[i][1]+' '+skillSteps(i).filter(([n])=>n<=level).length+'/'+skillSteps(i).length:'')+(limit?' · 최대':' · 별빛 '+q.cost+'개'))
 }).join(''));
 setHTML('links',icon('split')+'조합 <strong>'+live+'/'+combos.length+'</strong>');comboHints(v);
 }
@@ -4086,14 +4249,17 @@ function linksPanel(){
 }
 function inspectUpgrade(i){
 let [name,k,,,max,txt]=upgrades[i],q=quote(run,i,bulk),n=run.lv[i];
+if(i===20)txt+=' 현재 한도는 파도당 '+n*(6+run.econ[2])*(run.combo(5)?2:1)+'개입니다.';
+if(i===19&&run.campaign&&run.wave<30)txt+=' 지금 한 단계 올리면 30파도 전까지 최대 '+(30-run.wave)*4+'개를 추가로 받습니다.';
+if(i===0)txt+=' 현재 한 단계당 +'+Math.round((.7+.015*run.tech[0])*1000)/1000+'입니다.';
 if((run.stage===1||run.stage===3)&&i===8)txt+=' 산호탑에는 전류 피해가 2배입니다. 산호탑을 직접 조준해도 전류가 흐릅니다.';
 if(run.stage===2||run.stage===3){
 if(i===11)txt+=' 불타는 적이 쓰러지면 모든 유빙에 피해를 줍니다. 1단계에서 24%, 이후 단계마다 4%p씩 늘어납니다.';
 if(i===12)txt+=' 유빙에 닿을 때마다 절반씩 깎습니다. 파도 칼날 발동 중에는 한 번에 깹니다.';
 if(i===22)txt+=' 해일 한 번으로 화면의 모든 유빙을 깰 수 있습니다.'
 }
-sheet('inspect',name+'　'+n+'/'+max,'<p>'+txt+'</p><small>이번 항해에만 적용됩니다.</small><div class="block">'+sym(k)+'<strong>'+q.now+units[i]+(q.count?' → '+q.after+units[i]:'')+'</strong></div>'+
-(q.count?btn('buy-'+i,q.can?icon('sun')+q.cost+'　'+q.count+'단계 강화':'별빛 '+(q.cost-run.gold)+' 부족',q.can?'main':'main lock'):'<p>최대 단계입니다.</p>')+traitDetail(i,n,q)+
+sheet('inspect',name+'　'+n+'/'+(max===Infinity?'∞':max),'<p>'+txt+'</p><small>이번 항해에만 적용됩니다.</small><div class="block">'+sym(k)+'<strong>'+q.now+units[i]+(q.count?' → '+q.after+units[i]:'')+'</strong></div>'+
+(q.count?btn('buy-'+i,q.can?icon('sun')+q.cost+'　'+q.count+'단계 강화':'별빛 '+(q.cost-run.gold)+' 부족',q.can?'main':'main lock'):'<p>최대 단계입니다.</p>')+skillInfo(i,n,q)+traitDetail(i,n,q)+
 '<div class="stack">'+combos.map((r,j)=>r[1]===i||r[3]===i?linkRow(j):'').join('')+'</div>')
 }
 function buyUpgrade(i){
@@ -4101,10 +4267,10 @@ let v=run,q=quote(v,i,bulk);
 if(!q.count)return toast('최대 단계입니다');
 if(!q.can)return toast('별빛 '+(q.cost-v.gold)+'개가 더 필요합니다');
 if(!el('banner').hidden&&el('banner').textContent.includes('공격력'))el('banner').hidden=true;
-const old=rank(v.lv[i]);
+const wasLv=v.lv[i];
 if(v.upgrade(i,bulk)){
-const t=traits[i],r=rank(v.lv[i]);
-if(t&&r>old)toast(t[1]+(r===3?' 각성':'')+' · '+t[2][r-1]);
+const crossed=skillSteps(i).filter(([n])=>n>wasLv&&n<=v.lv[i]);
+if(crossed.length)toast(upgrades[i][0]+' · '+crossed.at(-1)[1]);
 hud();save();if(refitting)paint(0)
 }
 }
@@ -5535,7 +5701,7 @@ o.firstChild.scrollTop=0;decorate(o.firstChild,id)
 }
 function hide(){setOverlay('');lastModal='';prev=performance.now()}
 const drill={wave:8,form:'nova',final:2,pair:-1,style:0,pet:-1,age:5,sea:-1};
-const drillStyles=[['직접 강화',[]],['광역 집중',[7,9,7,9,7,9,0,0,11,11,11,10,10,10]],['보스 집중',[3,3,3,3,6,6,6,1,1,1,1,1,8,8,8]],['생존 집중',[14,14,14,16,16,16,2,2,2,2,15,15,15]]];
+const drillStyles=[['직접 강화',[]],['분광 관통',Array(8).fill(7)],['귀환 전류',Array(8).fill(8)],['연쇄 화상',Array(8).fill(11)],['여진',Array(8).fill(9)],['얼음 파편',Array(8).fill(10)],['회전 참격',Array(8).fill(12)],['광역 집중',[7,9,7,9,7,9,0,0,11,11,11,10,10,10]],['보스 집중',[3,3,3,3,6,6,6,1,1,1,1,1,8,8,8]],['생존 집중',[14,14,14,16,16,16,2,2,2,2,15,15,15]]];
 function drillStage(){
 if(voyages.includes(drill.sea))return drill.sea;return meta.stage===3||seaLocked(meta,meta.stage)?0:meta.stage}
 function drillPanel(){
@@ -5600,7 +5766,7 @@ section('수호수와 룬',[
 ]) +
 section('전투 조작',[
  ['power','자동 공격과 집중 공격','등대는 가까운 적을 자동으로 공격합니다. 먼저 쓰러뜨릴 적을 누르면 그 적을 집중 공격합니다.'],
- ['sun','별빛으로 강화하기','처음에는 하단의 공격력을 눌러 보세요. 강화 버튼을 길게 누르면 효과가 보입니다. 조합 옆 수량 버튼으로 한 번에 강화할 횟수를 정합니다.'],
+ ['sun','별빛으로 강화하기','공격력과 연사는 제한 없이 올릴 수 있습니다. 길게 누르면 특수 공격의 다음 변화와 현재 효과를 볼 수 있습니다. 초반에는 현상금과 보급으로 후반의 별빛을 준비하세요. 조합 옆 수량 버튼으로 한 번에 강화할 횟수를 정합니다.'],
  ['wave','달빛 해일','오른쪽 아래 원이 시계 방향으로 차오릅니다. 민트색으로 빛날 때 누르면 적을 밀어내고 유빙을 깹니다.'],
  ['pause','정비와 재개','오른쪽 위 정비를 누르면 전투가 멈춥니다. 이때도 하단에서 강화할 수 있습니다. 재개를 누르면 전투가 이어집니다.']
 ])+
@@ -5634,19 +5800,22 @@ return note?'<p class="forecast">다음 파도　'+note+'</p>':''
 }
 function pause(){if(run&&run.phase==='live'&&!refitting)refit()}
 function settings(){
-sheet('settings','설정','<div class="stack">'+[['sound','효과음'],['music','배경 음악'],['shake','화면 흔들림']].map(([k,s])=>btn('set-'+k,s+'<i class="space"></i><em>'+(meta[k]?'켜짐':'꺼짐')+'</em>','item')).join('')+'</div>'+(privacyRequired?btn('adPrivacy','광고 개인정보 설정','wide'):'')+'<p>진행 상황은 이 기기의 현재 브라우저에 저장됩니다. 사이트 데이터를 지우면 기록이 사라집니다.</p><small>MOONWATCH　·　WEB 6.1.1</small>')
+sheet('settings','설정 · 7.0.0','<div class="stack">'+[['sound','효과음'],['music','배경 음악'],['shake','화면 흔들림']].map(([k,s])=>btn('set-'+k,s+'<i class="space"></i><em>'+(meta[k]?'켜짐':'꺼짐')+'</em>','item')).join('')+'</div>'+(privacyRequired?btn('adPrivacy','광고 개인정보 설정','wide'):'')+'<p>진행 상황은 이 기기의 현재 브라우저에 저장됩니다. 사이트 데이터를 지우면 기록이 사라집니다.</p><small>MOONWATCH　·　WEB 6.1.1</small>')
 }
 function baseValue(i,n){
 const tech=meta.lab.slice();tech[i]=n;
 const v={tech,lv:upgrades.map(()=>0)};
 switch(i){
 case 0:return valueAt(v,0,0);
-case 1:return valueAt(v,1,0).toFixed(2)+'회';
+case 1:return valueAt(v,1,0)+'회';
 case 2:return valueAt(v,2,0);
-case 3:return 36+5*n;
-case 4:return '+'+6*n+'%';
+case 3:return 36+10*n;
+case 4:return '+'+2.5*n+'%';
 case 5:return valueAt(v,3,0)+'%'
 }
+}
+function marketValue(i,n){
+ return ['+'+6*n+'%','+'+2*n,(6+n)+'개·'+Math.round(100+4*n)/100+'%', '−'+n*.5+'%', '+'+n*12+'%', '+'+n*14+'%', '+'+n*10+'%'][i-17]
 }
 let labTab=0,lastPondRead=-1;
 function farmStatus(){
@@ -5662,20 +5831,20 @@ return '<div class="paceControl"><span>적용 속도</span><button data-a="pace-
 }
 function lab(last=-1,tab=labTab){
 labTab=tab===1?1:0;
-const tabs=['전투 능력','게임 편의'].map((t,k)=>'<button data-a="study-'+k+'" aria-pressed="'+(k===labTab)+'">'+icon(k?'gear':'power')+t+(k!==labTab&&(canResearch(meta,k)||k&&pearlsAt(meta).ready)?'<i></i>':'')+'</button>').join('');
+const tabs=['전투 · 자원','게임 편의'].map((t,k)=>'<button data-a="study-'+k+'" aria-pressed="'+(k===labTab)+'">'+icon(k?'gear':'power')+t+(k!==labTab&&(canResearch(meta,k)||k&&pearlsAt(meta).ready)?'<i></i>':'')+'</button>').join('');
 const note=labTab?'게임을 닫아도 연구가 진행됩니다. 연구 중인 칸을 누르면 해당 연구만 다이아로 즉시 완료할 수 있습니다.':meta.save?'현재 항해는 그대로 유지됩니다. 다음 출항부터 적용됩니다.':'연구한 능력은 새로 출항할 때 모든 해역에 적용됩니다.';
 const cards=studyTabs[labTab].map(i=>{
-const k=i-6,combat=i<6,def=combat?labs[i]:conveniences[k],symbol=combat?def[5]:def[2];
+const k=i-6,combat=i<6||i>=17,def=i>=17?market[i-17]:combat?labs[i]:conveniences[k],symbol=combat?def[5]:def[2];
 const n=rankOf(meta,i),max=maxOf(i),done=n>=max,cost=researchPrice(meta,i,n),can=!done&&cost<=meta.pearl&&(!labTab||jobs(meta).length<facilities(meta)&&!jobs(meta).some(j=>j[0]===i));
-const display=rank=>combat?baseValue(i,rank):utilityText(k,rank);
+const display=rank=>i>=17?marketValue(i,rank):combat?baseValue(i,rank):utilityText(k,rank);
 const diff=display(n)+(done?'':' → <em>'+display(n+1)+'</em>');
 const text=isReserved(meta,i)?'다음 연구 예약됨':i===11&&done?'정비에서 설정 · '+plans[autoPlan(meta)]:def[1]+'　'+diff;
 const job=jobs(meta).find(j=>j[0]===i),timed=labTab&&!done;
 const label=def[0]+' '+n+'단계'+(done?' · 완료':' · 진주 '+cost+'개로 연구');
-const row=btn((job?'rush-':'lab-')+i,studyPic(i,'science')+'<div class="space"><strong>'+def[0]+'</strong><span class="rankno">'+n+' / '+max+'</span><small>'+text+'</small>'+(job?'<small class="busy">'+(job[3]+1)+'번 · <span id="time'+i+'">'+timer(job[2]-Date.now())+'</span></small>':timed?'<small>'+spanText(duration(meta,i))+' 연구</small>':'')+studyPath(n,max)+'</div><b>'+(done?'완료':job?'진행 중':dockPearl+formatPearl(cost))+'</b>','item labrow'+(can?' available':'')+(i===last?' last':'')+(done?' maxed':job?' running':''),job?def[0]+' 즉시 완료':label);
-return (i===12?'<h3>룬 연구</h3>':i===6?'<h3>편의 연구</h3>':'')+row+(i===6?paceControl():'')
+const row=btn((job?'rush-':'lab-')+i,(i>=17?prizePic([7,10,4,8,12,11,5][i-17],'science'):studyPic(i,'science'))+'<div class="space"><strong>'+def[0]+'</strong><span class="rankno">'+n+' / '+max+'</span><small>'+text+'</small>'+(job?'<small class="busy">'+(job[3]+1)+'번 · <span id="time'+i+'">'+timer(job[2]-Date.now())+'</span></small>':timed?'<small>'+spanText(duration(meta,i))+' 연구</small>':'')+studyPath(n,max)+'</div><b>'+(done?'완료':job?'진행 중':dockPearl+formatPearl(cost))+'</b>','item labrow'+(can?' available':'')+(i===last?' last':'')+(done?' maxed':job?' running':''),job?def[0]+' 즉시 완료':label);
+return (i===17?'<h3>자원 연구</h3>':i===12?'<h3>룬 연구</h3>':i===6?'<h3>편의 연구</h3>':'')+row+(i===6?paceControl():'')
 }).join('');
-const desc=labTab?'<p class="labnote">연구비 할인은 전투 능력 5종과 별빛 저금통에 적용됩니다. 시작 별빛과 파도 보너스는 다음 출항부터 적용됩니다. 룬 연구도 다음 출항부터 적용됩니다. 방치 진주는 게임을 닫아도 쌓입니다.</p>':'';
+const desc=labTab?'<p class="labnote">연구비 할인은 전투·자원 연구와 별빛 저금통에 적용됩니다. 시작 별빛과 파도 보너스는 다음 출항부터 적용됩니다. 룬 연구도 다음 출항부터 적용됩니다. 방치 진주는 게임을 닫아도 쌓입니다.</p>':'';
 const pond=labTab?'<div id="jobsBar">'+jobsBar()+'</div><div class="farm" id="farm">'+farmStatus()+'</div>':studyProgress();
 const bank='<span class="labBalance" aria-label="보유 진주 '+meta.pearl+'개">'+dockPearl+'<strong class="shop-balance">'+formatPearl(meta.pearl)+'</strong></span>';
 sheet('lab','연구실'+bank,'<div class="labtabs" role="group" aria-label="연구 분야">'+tabs+'</div><div id="studies">'+pond+(labTab&&!isPlay?portGrid(portBtn('queue','연구 예약'+(meta.waiting?.length?' · '+meta.waiting.length+'건':'')),portBtn('tactic','맞춤 자동 강화')):'')+'<div class="labgrid">'+cards+'</div>'+portNote()+'<p class="labnote">'+note+'</p>'+desc+'</div>');
@@ -5701,14 +5870,14 @@ if(labTab&&isReserved(meta,i))return toast('이미 다음 연구로 예약했습
 if(labTab&&jobs(meta).length>=facilities(meta))return jobDialog(i);
 if(meta.pearl<cost)return toast('진주 '+formatPearl(cost-meta.pearl)+'개 부족 · 전투 보상이나 상점에서 획득');
 if(labTab)return jobDialog(i);
-spend(meta,cost);meta.lab[i]++;
+spend(meta,cost);raiseStudy(meta,i);
 }else return;
 save();if(!saved){meta=JSON.parse(before);return toast('저장 실패 · 변경을 취소했습니다')}
 wallet();paintKey='';if(cmd!=='pace')sound('buy');
 lab(i);el('studies').scrollTop=top;
 }
 function stats(){
-let v=run;sheet('stats','전투 정보',`${watchLog(v)}${benefitText(v)}${gearStatus(v)}${voyageSummary(v,true)}<p><small>이번 항해의 능력치　·　진행 ${speedText(playRate(v))}배</small><br>공격력 <em>${v.power}</em>　초당 <em>${v.rate.toFixed(2)}</em>회　치명타 <em>${Math.round(v.critical*100)}%</em></p>
+let v=run;sheet('stats','전투 정보',`${watchLog(v)}${benefitText(v)}${gearStatus(v)}${voyageSummary(v,true)}<p><small>이번 항해의 능력치　·　진행 ${speedText(playRate(v))}배</small><br>공격력 <em>${v.power}</em>　초당 <em>${v.rate}</em>회　치명타 <em>${Math.round(v.critical*10000)/100}%</em></p>
 <div class="block">${sym('heart')}<div>내구도 ${v.hp} / ${v.maxHp}<small>보강 ${v.lv[2]}회　·　획득 진주 ${v.earned}</small></div></div>${v.form?'<div class="block">'+sym(forms[v.form][4],forms[v.form][3])+'<div>'+forms[v.form][0]+'<small>'+forms[v.form][1]+'</small></div></div>':'<p>파도 '+v.evo1+' 이후 등대가 진화합니다.</p>'}<p>이번 파도 방어 보상　<em>${icon('pearl')} +${v.practice?0:v.waveReward}</em></p>${v.autoBought?'<p>자동 강화 '+v.autoBought+'회 · 최근 '+upgrades[v.autoLast][0]+'</p>':''}${combatReport(v)}<h3>강화로 얻은 효과</h3>${traitList(v)}`);showWatchLog(v)
 }
 function end(win=false,quit=false){

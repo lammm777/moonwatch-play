@@ -1032,3 +1032,18 @@ body{grid-template-columns:minmax(0,1fr)}
 #launch strong{font-size:24px;letter-spacing:2px;color:#ffe4a6}
 #launch a{color:#c5faf3;padding:12px}
 @media(max-width:434px){body #app{border-radius:0}}
+
+/* Upgrade detail and economics. Keep the combat grid at two rows. */
+#app .trait7 .now{font-size:10px}
+#app .trait7>div{border-top:1px solid #223c50;line-height:1.44;padding:7px 0}
+#app .trait7 .now{color:#8be3c9}
+#app .trait7 .due .now{color:#ffd284}
+#app .read7{background:#0b2337;border:1px solid #24455a;border-radius:12px;padding:7px 10px;margin-top:10px}
+#app .read7 small{display:block;font-size:12px;line-height:1.7;color:#bad3e7}
+#app .read7 small+small{color:#7af3ce}
+#app #upgrades.skills7 .up .ranks{gap:2px;top:49%}
+#app #upgrades.skills7 .up .ranks i{height:4px;width:4px}
+#app #upgrades .up .diff{max-width:100%;text-align:center}
+#app #upgrades .up[data-a=up1] .diff{font-size:10px}
+#app .labgrid h3{grid-column:1/-1}
+@media(max-width:355px){#app #upgrades .up .diff{font-size:10px}#app #upgrades .up .uname{font-size:10px}}
