@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071326">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>달빛 등대 · Moonwatch | Unity 플레이 테스트</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23082038'/%3E%3Cpath fill='%23FFDB82' d='M42 7a25 25 0 1 0 14 34A23 23 0 0 1 42 7Z'/%3E%3Cpath fill='%237AF3EF' d='m46 9 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#050d1a;color:#f4faff;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;overscroll-behavior:none}
+body{display:grid;place-items:center;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse at 50% 55%,#0e3351,#050d1a 74%)}
+main{position:relative;height:100%;width:100%;max-width:54vh;max-width:54dvh;overflow:hidden;background:#071326;box-shadow:0 0 90px #020912bb;isolation:isolate}
+canvas{display:block;outline:none;width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#loading{position:absolute;inset:0;background:linear-gradient(#040d22aa 0%,#04172b0a 47%,#05132a 88%),url(../mw-port0.avif) center 41%/cover no-repeat,#071326;text-align:center;transition:opacity .36s ease;display:flex;flex-direction:column;justify-content:space-between;padding:14svh 10% 9svh}
+small{color:#ffdb82;letter-spacing:.38em;font-weight:600;font-size:clamp(11px,1.65vh,15px)}h1{font-size:clamp(27px,5.8vh,55px);letter-spacing:-.055em;line-height:1.2;margin:.3em 0;text-shadow:0 3px 16px #001329}
+#info{font-size:14px;line-height:1.6;word-break:keep-all;margin-bottom:14px;font-weight:550}
+#track{height:6px;border-radius:10px;overflow:hidden;background:#203e5f}#bar{background:linear-gradient(90deg,#56d7d4,#d2ffef);width:0;height:100%;transition:width .18s;border-radius:10px}
+#meta{margin:15px 0 0;color:#b0cbd9;font-variant-numeric:tabular-nums;font-size:12px}
+button{border:0;background:#6ee4d2;border-radius:12px;color:#062a3c;font:inherit;font-weight:700;padding:13px 34px;margin-top:12px;cursor:pointer}
+#loading.done{opacity:0;pointer-events:none}#loading.failed{opacity:1;pointer-events:auto}#loading.failed #track{display:none}
+@media(max-height:450px){#loading{padding:7vh 6%}#info{font-size:12px}#meta{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="game" tabindex="0" aria-label="달빛 등대 게임 화면" width="432" height="864"></canvas>
+<section id="loading" aria-live="polite">
+<header><small>MOONWATCH</small><h1>달빛 등대</h1></header>
+<div><div id="info">항구를 준비하고 있습니다</div><div id="track"><div id="bar"></div></div><div id="meta">Unity 웹 테스트 · 7.0</div>
+<button hidden id="retry" type="button">다시 시도</button></div></section>
+</main>
+<script>
+'use strict';
+const files=[{"name":"59b08070ef445ba97f9845c4f1923c74.wasm.unityweb","size":5234283},{"name":"703b2d79eb183f0b3f94599d485ff3da.loader.js","size":41128},{"name":"99045c993899838039cc34b05c126221.data.unityweb","size":15611798},{"name":"acdda2be11fbc1afcd4c253fb3a624f8.framework.js.unityweb","size":73622}], chunk=768000;
+const byId=id=>document.getElementById(id);
+const canvas=byId('game'), panel=byId('loading'), info=byId('info'), meta=byId('meta');
+const total=files[0].size+files[2].size;
+let received=0, errorShown=false, progress=0;
+byId('retry').onclick=()=>location.reload();
+canvas.oncontextmenu=e=>e.preventDefault();
+function fail(e) {
+  if(errorShown)return;
+  errorShown=true;
+  console.error(e);
+  panel.hidden=false;panel.className='failed';
+  info.textContent=/webgl|graphics|webassembly/i.test(String(e))?'WebGL 2를 지원하는 Chrome 또는 Safari에서 열어 주세요.':'게임을 불러오지 못했습니다. 연결 상태를 확인해 주세요.';
+  meta.textContent='메신저 안에서 열었다면 외부 브라우저로 열어 주세요.';
+  byId('retry').hidden=false;
+}
+function show(n){
+  if(errorShown)return;
+  progress=Math.max(progress,Math.min(100,Math.round(n)));
+  byId('bar').style.width=progress+'%';
+  if(received<total){
+    info.textContent='게임 불러오는 중  ·  '+progress+'%';
+    meta.textContent=(received/1e6).toFixed(1)+' / '+(total/1e6).toFixed(1)+' MB';
+  }else{info.textContent='등대에 불을 밝히는 중  ·  '+progress+'%';meta.textContent='Unity 웹 테스트 · 7.0'}
+}
+async function readPart(path,size){
+  for(let attempt=0;attempt<3;attempt++){
+    try{
+      const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),45000);
+      try {
+        const r=await fetch(path,{cache:attempt?'reload':'default',signal:abort.signal});
+        if(!r.ok)throw new Error(path+' HTTP '+r.status);
+        const bytes=await r.arrayBuffer();
+        if(bytes.byteLength!==size)throw new Error('Incomplete '+path);
+        received+=size;show(82*received/total);return bytes;
+      }finally{clearTimeout(timer)}
+    }catch(e){
+      if(attempt===2)throw e;
+      await new Promise(resolve=>setTimeout(resolve,600*(attempt+1)));
+    }
+  }
+}
+async function assemble(file){
+  const count=Math.ceil(file.size/chunk);
+  const parts=new Array(count);
+  let next=0;
+  async function download(){
+    while(next<count){
+      const i=next++,suffix=count>1?'.'+String(i+1).padStart(2,'0'):'';
+      parts[i]=await readPart('Build/'+file.name+suffix,Math.min(chunk,file.size-i*chunk));
+    }
+  }
+  await Promise.all(Array.from({length:3},download));
+  return URL.createObjectURL(new Blob(parts,{type:'application/octet-stream'}));
+}
+function loadEngine(){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='Build/'+files[1].name;
+    script.onload=resolve;
+    script.onerror=()=>reject(new Error('Unable to load Unity'));
+    document.head.appendChild(script);
+  })
+}
+async function start(){
+  if(!window.WebAssembly||!window.WebGL2RenderingContext)throw new Error('WebGL 2 unavailable');
+  show(0);
+  const [codeUrl,dataUrl]=await Promise.all([assemble(files[0]),assemble(files[2]),loadEngine()]);
+  try {
+    await createUnityInstance(canvas,{
+      dataUrl,codeUrl,frameworkUrl:'Build/'+files[3].name,
+      streamingAssetsUrl:'StreamingAssets',companyName:'Moonwatch',productName:'Moonwatch',productVersion:'7.0.0',
+      devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
+      showBanner:(message,type)=>type==='error'?fail(message):console.warn(message)
+    },p=>show(82+17*p));
+    if(errorShown)return;
+    show(100);canvas.focus({preventScroll:true});
+    panel.className='done';setTimeout(()=>{if(!errorShown)panel.hidden=true},460);
+  }finally{URL.revokeObjectURL(codeUrl);URL.revokeObjectURL(dataUrl)}
+}
+start().catch(fail);
+</script>
+</body>
+</html>
