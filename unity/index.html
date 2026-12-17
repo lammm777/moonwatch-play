@@ -33,7 +33,7 @@ button{border:0;background:#6ee4d2;border-radius:12px;color:#062a3c;font:inherit
 </main>
 <script>
 'use strict';
-const files=[{"name":"2c85ef0c52108d16036defb8bbdb8d84.wasm.unityweb","size":5330927},{"name":"5e5b12dbd4c4b9984a4924f96930a9c8.loader.js","size":41128},{"name":"e246e56d92b51db009ce644b2e3d7071.data.unityweb","size":24401490},{"name":"fbe6ad09b196ded70f758b2f8f33dc52.framework.js.unityweb","size":73875}], chunk=768000;
+const files=[{"name":"1d13b4ccdf22030f7cf3961c8b2a5154.wasm.unityweb","size":5329915},{"name":"987d0982e5eb2bff391e660f1b5dd565.loader.js","size":41128},{"name":"12ce689f177273a62b0e23174cd90cc1.data.unityweb","size":24968978},{"name":"fbe6ad09b196ded70f758b2f8f33dc52.framework.js.unityweb","size":73875}], chunk=768000;
 const byId=id=>document.getElementById(id);
 const canvas=byId('game'), panel=byId('loading'), info=byId('info'), meta=byId('meta');
 const locales={"en":{"title":"Moonwatch","eyebrow":"L I G H T H O U S E   D E F E N S E","web.title":"Moonwatch – Unity Playtest","web.aria":"Moonwatch game","web.ready":"Preparing the harbor","web.retry":"Try again","web.browser":"Open this game in Chrome or Safari with WebGL 2 enabled.","web.failed":"Could not load the game. Check your connection.","web.external":"If you opened this in a messaging app, try your browser instead.","web.loading":"Loading game  ·  {0}%","web.starting":"Lighting the beacon  ·  {0}%","web.version":"Unity playtest · {0}"},"ko":{"title":"달빛 등대","eyebrow":"M  O  O  N  W  A  T  C  H","web.title":"달빛 등대 · Moonwatch – Unity 플레이 테스트","web.aria":"달빛 등대 게임 화면","web.ready":"항구를 준비하고 있습니다","web.retry":"다시 시도","web.browser":"WebGL 2를 지원하는 Chrome 또는 Safari에서 열어 주세요.","web.failed":"게임을 불러오지 못했습니다. 연결 상태를 확인해 주세요.","web.external":"메신저 안에서 열었다면 외부 브라우저로 열어 주세요.","web.loading":"게임 불러오는 중  ·  {0}%","web.starting":"등대에 불을 밝히는 중  ·  {0}%","web.version":"Unity 웹 테스트 · {0}"}};
@@ -54,7 +54,7 @@ canvas.setAttribute('aria-label',msg('web.aria'));
 for(const id of ['eyebrow','title'])byId(id).textContent=msg(id);
 byId('retry').textContent=msg('web.retry');
 info.textContent=msg('web.ready');
-meta.textContent=msg('web.version','7.3.2');
+meta.textContent=msg('web.version','7.3.3');
 const total=files[0].size+files[2].size;
 let received=0, errorShown=false, progress=0;
 byId('retry').onclick=()=>location.reload();
@@ -75,7 +75,7 @@ function show(n){
   if(received<total){
     info.textContent=msg('web.loading',progress);
     meta.textContent=(received/1e6).toFixed(1)+' / '+(total/1e6).toFixed(1)+' MB';
-  }else{info.textContent=msg('web.starting',progress);meta.textContent=msg('web.version','7.3.2')}
+  }else{info.textContent=msg('web.starting',progress);meta.textContent=msg('web.version','7.3.3')}
 }
 async function readPart(path,size){
   for(let attempt=0;attempt<3;attempt++){
@@ -123,7 +123,7 @@ async function start(){
   try {
     await createUnityInstance(canvas,{
       dataUrl,codeUrl,frameworkUrl:'Build/'+files[3].name,
-      streamingAssetsUrl:'StreamingAssets',companyName:'Moonwatch',productName:'Moonwatch',productVersion:'7.3.2',
+      streamingAssetsUrl:'StreamingAssets',companyName:'Moonwatch',productName:'Moonwatch',productVersion:'7.3.3',
       devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
       showBanner:(message,type)=>type==='error'?fail(message):console.warn(message)
     },p=>show(82+17*p));
